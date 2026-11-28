@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán Vui Cùng Bé - Học Toán Thông Minh Lớp 1 - 5</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo">🧮</span>
+        <div>
+          <h1>Toán Vui Cùng Bé</h1>
+          <p class="subtitle">Học vui - Nhớ lâu - Tư duy vượt trội</p>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill star-pill" title="Tổng số sao tích lũy">
+          ⭐ <span id="starCount">0</span>
+        </div>
+        <div class="stat-pill streak-pill" title="Chuỗi trả lời đúng liên tiếp">
+          🔥 <span id="streakCount">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" title="Bật/Tắt âm thanh">🔊</button>
+      </div>
+    </header>
+
+    <!-- Màn hình chính -->
+    <main id="homeScreen" class="screen active">
+      <!-- Bước 1: Chọn cấp độ lớp / bảng tính -->
+      <section class="card-section">
+        <h2 class="section-title">1. Chọn cấp độ hoặc bảng tính</h2>
+        <div class="grade-grid" id="gradeGrid">
+          <button class="grade-btn active" data-grade="tables">✖️➗ Bảng Nhân Chia</button>
+          <button class="grade-btn" data-grade="plusminus">➕➖ Bảng Cộng Trừ & Mẹo</button>
+          <button class="grade-btn" data-grade="1">🌱 Lớp 1</button>
+          <button class="grade-btn" data-grade="2">🌿 Lớp 2</button>
+          <button class="grade-btn" data-grade="3">🌳 Lớp 3</button>
+          <button class="grade-btn" data-grade="4">🚀 Lớp 4</button>
+          <button class="grade-btn" data-grade="5">🏆 Lớp 5</button>
+        </div>
+      </section>
+
+      <!-- Bước 2: Chọn 4 mức độ thử thách -->
+      <section class="card-section">
+        <h2 class="section-title">2. Chọn mức độ thử thách</h2>
+        <div class="difficulty-grid" id="difficultyGrid">
+          <button class="diff-btn active" data-diff="easy">
+            <span class="diff-icon">🌱</span>
+            <strong>Dễ</strong>
+            <small>Cơ bản, khởi động</small>
+          </button>
+          <button class="diff-btn" data-diff="medium">
+            <span class="diff-icon">🌿</span>
+            <strong>Vừa</strong>
+            <small>Chuẩn kiến thức SGK</small>
+          </button>
+          <button class="diff-btn" data-diff="hard">
+            <span class="diff-icon">🔥</span>
+            <strong>Khó</strong>
+            <small>Vận dụng, tính nhanh</small>
+          </button>
+          <button class="diff-btn extreme" data-diff="extreme">
+            <span class="diff-icon">👑</span>
+            <strong>Cực kỳ khó</strong>
+            <small>SGK nâng cao + Toán tư duy logic</small>
+          </button>
+        </div>
+        <div id="extremeBadgeNote" class="logic-banner hidden">
+          🧠 <strong>Chế độ Cực Kỳ Khó đang bật:</strong> Kết hợp bài tập nâng cao chuẩn SGK Lớp 1–5 và <strong>Toán Đố Tư Duy Logic</strong> (tìm quy luật, suy luận, toán trồng cây, tính ngược...)!
+        </div>
+      </section>
+
+      <!-- Bước 3: Chọn chế độ chơi -->
+      <section class="card-section">
+        <h2 class="section-title">3. Chọn chế độ học & chơi</h2>
+        <div class="mode-grid">
+          <button class="mode-card" onclick="startGame('flashcard')">
+            <div class="mode-icon">🃏</div>
+            <h3>Lật Thẻ & Điền Đáp Án</h3>
+            <p>10 câu điền kết quả, tự chuyển câu & chấm điểm chi tiết</p>
+          </button>
+
+          <button class="mode-card" onclick="startGame('quiz')">
+            <div class="mode-icon">⚡</div>
+            <h3>Đố Nhanh Tính Điểm</h3>
+            <p>Trắc nghiệm phản xạ 10 câu tích lũy chuỗi Combo</p>
+          </button>
+
+          <button class="mode-card" onclick="startGame('word')">
+            <div class="mode-icon">🧩</div>
+            <h3>Toán Đố & Tư Duy Logic</h3>
+            <p>Toán lời văn hình ảnh sinh động & câu đố suy luận có gợi ý</p>
+          </button>
+
+          <button class="mode-card" onclick="startGame('memory')">
+            <div class="mode-icon">🎴</div>
+            <h3>Ghép Cặp Trí Nhớ</h3>
+            <p>Lật mở 12 thẻ bài tìm phép tính và đáp án tương ứng</p>
+          </button>
+
+          <button class="mode-card" onclick="startGame('versus')">
+            <div class="mode-icon">⚔️</div>
+            <h3>Thi Đua 2 Người</h3>
+            <p>Bố mẹ và bé cùng bấm chuông giành quyền trả lời</p>
+          </button>
+
+          <button class="mode-card poster-card" onclick="openPoster()">
+            <div class="mode-icon">🌈</div>
+            <h3>Bảng Cửu Chương Sắc Màu</h3>
+            <p>Tra cứu Bảng Nhân, Chia, Cộng, Trừ & Mẹo bàn tay</p>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Màn hình chơi chung -->
+    <section id="gameScreen" class="screen">
+      <div class="game-top-bar">
+        <button class="back-btn" onclick="goHome()">⬅️ Trang chủ</button>
+        <div class="game-badges">
+          <span id="currentGradeBadge" class="badge">Lớp 1</span>
+          <span id="currentDiffBadge" class="badge diff-badge">Mức: Dễ</span>
+        </div>
+        <div class="progress-text" id="progressText">Câu 1/10</div>
+      </div>
+
+      <!-- 1. Chế độ Flashcard điền đáp án -->
+      <div id="flashcardMode" class="mode-container hidden">
+        <div class="flashcard-wrapper">
+          <div class="flashcard" id="flashcardEl">
+            <div class="flashcard-face front">
+              <span class="q-tag" id="fcTag">Phép tính</span>
+              <div class="q-visual" id="fcVisual"></div>
+              <div class="q-text" id="fcQuestion">5 + 7 = ?</div>
+              <div class="fc-input-group">
+                <input type="text" id="fcAnswerInput" placeholder="Nhập đáp án..." autocomplete="off" />
+                <button id="fcSubmitBtn" class="primary-btn" onclick="submitFlashcard()">Kiểm tra</button>
+              </div>
+              <button class="hint-btn-small" onclick="toggleFcHint()">💡 Xem mẹo / gợi ý</button>
+              <div id="fcHintBox" class="hint-box hidden"></div>
+            </div>
+            <div class="flashcard-face back">
+              <div id="fcResultIcon" class="result-big-icon">✅</div>
+              <h3 id="fcResultTitle">Chính xác!</h3>
+              <p class="fc-correct-ans" id="fcCorrectText">Đáp án: 12</p>
+              <p class="fc-explain" id="fcExplainText">Mẹo: Tách 7 = 5 + 2, lấy 5 + 5 = 10, thêm 2 = 12.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Chế độ Đố nhanh / Toán đố tư duy -->
+      <div id="quizMode" class="mode-container hidden">
+        <div class="question-card">
+          <div class="q-header-row">
+            <span class="q-tag" id="quizTag">Đố nhanh</span>
+            <button class="hint-btn-small" onclick="toggleQuizHint()">💡 Gợi ý từng bước</button>
+          </div>
+          <div class="q-visual" id="quizVisual"></div>
+          <div class="q-text" id="quizQuestion">Câu hỏi ở đây</div>
+          <div id="quizHintBox" class="hint-box hidden"></div>
+          <div class="options-grid" id="quizOptions"></div>
+          <div id="quizFeedback" class="feedback-banner hidden"></div>
+        </div>
+      </div>
+
+      <!-- 3. Chế độ Ghép cặp trí nhớ -->
+      <div id="memoryMode" class="mode-container hidden">
+        <div class="memory-info">
+          <span>Số lượt lật: <strong id="memoryMoves">0</strong></span>
+          <span>Đã ghép: <strong id="memoryPairs">0/6</strong></span>
+          <button class="hint-btn-small" onclick="initMemoryGame()">🔄 Đổi bộ thẻ mới</button>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </div>
+
+      <!-- 4. Chế độ Thi đua 2 người -->
+      <div id="versusMode" class="mode-container hidden">
+        <div class="versus-board">
+          <div class="player-box p1">
+            <h3>🔵 Người chơi 1 (Bé)</h3>
+            <div class="p-score" id="p1Score">0</div>
+          </div>
+          <div class="vs-center">
+            <span class="q-tag" id="vsTag">Câu 1/10</span>
+            <div class="q-text" id="vsQuestion">8 × 7 = ?</div>
+          </div>
+          <div class="player-box p2">
+            <h3>🔴 Người chơi 2 (Bố/Mẹ)</h3>
+            <div class="p-score" id="p2Score">0</div>
+          </div>
+        </div>
+        <div class="versus-controls">
+          <div class="p-options" id="p1Options"></div>
+          <div class="p-options" id="p2Options"></div>
+        </div>
+      </div>
+
+      <!-- Màn hình Tổng kết & Bảng thống kê 10 câu -->
+      <div id="summaryScreen" class="mode-container hidden">
+        <div class="summary-card">
+          <div class="trophy">🏆</div>
+          <h2 id="summaryTitle">Hoàn thành xuất sắc!</h2>
+          <p id="summaryScoreText">Bé trả lời đúng 8/10 câu (+8 ⭐)</p>
+
+          <div class="table-responsive">
+            <table class="stats-table">
+              <thead>
+                <tr>
+                  <th>Câu</th>
+                  <th>Đề bài</th>
+                  <th>Bé trả lời</th>
+                  <th>Đáp án đúng</th>
+                  <th>Kết quả</th>
+                </tr>
+              </thead>
+              <tbody id="summaryTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="summary-actions">
+            <button class="primary-btn" onclick="replayCurrentMode()">🔄 Chơi lượt mới (Đề mới)</button>
+            <button class="secondary-btn" onclick="goHome()">🏠 Về trang chủ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Màn hình Bảng Cửu Chương Sắc Màu & Mẹo Bàn Tay -->
+    <section id="posterScreen" class="screen">
+      <div class="game-top-bar">
+        <button class="back-btn" onclick="goHome()">⬅️ Trang chủ</button>
+        <h2>🌈 Bảng Tính Sắc Màu & Mẹo Tính Nhẩm</h2>
+        <div></div>
+      </div>
+
+      <div class="poster-tabs">
+        <button class="tab-btn active" onclick="renderPoster('mul', this)">✖️ Bảng Nhân (2-9)</button>
+        <button class="tab-btn" onclick="renderPoster('div', this)">➗ Bảng Chia (2-9)</button>
+        <button class="tab-btn" onclick="renderPoster('add', this)">➕ Bảng Cộng</button>
+        <button class="tab-btn" onclick="renderPoster('sub', this)">➖ Bảng Trừ</button>
+        <button class="tab-btn" onclick="renderPoster('tips', this)">🖐️ Mẹo Bàn Tay & Nhẩm Nhanh</button>
+      </div>
+
+      <div id="posterContent" class="poster-grid"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
